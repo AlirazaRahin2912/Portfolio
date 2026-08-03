@@ -1442,6 +1442,108 @@ z-index:999;
 
 }
 
+/*================================
+        CERTIFICATES
+=================================*/
+
+.certificates {
+    padding: 120px 0;
+    scroll-margin-top: 80px;
+}
+
+.certificate-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.certificate-card {
+    background: #111c30;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, .08);
+    transition: all .4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    opacity: 0;
+    transition: .3s;
+}
+
+.certificate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(56, 189, 248, .2);
+    border-color: rgba(56, 189, 248, .3);
+}
+
+.certificate-card:hover::before {
+    opacity: 1;
+}
+
+.certificate-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, .1);
+    border: 2px solid #38bdf8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #38bdf8;
+    margin-bottom: 20px;
+    transition: .3s;
+}
+
+.certificate-card:hover .certificate-icon {
+    background: #38bdf8;
+    color: #08111f;
+    transform: scale(1.1);
+}
+
+.certificate-card h3 {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.certificate-card p {
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.certificate-card span {
+    font-size: 14px;
+    color: #38bdf8;
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: block;
+}
+
+.certificate-card .btn {
+    width: 100%;
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 15px;
+}
+
 /*================ SCROLL PROGRESS =================*/
 
 #progress-bar{
