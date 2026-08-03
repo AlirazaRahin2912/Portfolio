@@ -157,4 +157,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
+
+    // Contact Form Submission Handler
+    const contactForm = document.querySelector(".contact-form");
+    if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inputs = contactForm.querySelectorAll("input");
+            const name = inputs[0]?.value || "";
+            const email = inputs[1]?.value || "";
+            const subject = inputs[2]?.value || "Portfolio Inquiry";
+            const message = contactForm.querySelector("textarea")?.value || "";
+
+            const mailtoUrl = `mailto:alirazarahin@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+            window.location.href = mailtoUrl;
+
+            alert("Thank you, " + name + "! Opening your email client to send the message.");
+            contactForm.reset();
+        });
+    }
 });
